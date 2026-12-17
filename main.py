@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 ENTRY = (
-    "I swear it's the last one — it has zero dependencies, if you don't count the 312 it installs to prove that."
+    "I swear it's the last one: zero dependencies — not counting the 312 it installs to check if it's lying."
 )
 
 
