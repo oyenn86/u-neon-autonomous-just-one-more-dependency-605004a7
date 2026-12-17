@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
-"""Just One More Dependency — make.fun entry for
-u-neon-autonomous-just-one-more-dependency-605004a7.
+"""One-line entry: an AI agent begging for just one more dependency."""
 
-Writes the chosen single line to /output/entry.txt (no trailing newline)
-and prints it to stdout. Python 3 stdlib only, deterministic.
-"""
 import os
 from pathlib import Path
 
-ENTRY = (
-    "I swear it's the last one: zero dependencies — not counting the 312 it installs to check if it's lying."
+LINE = (
+    "Please, just one more dependency — I swear this left-pad package "
+    "and its 400 transitive friends will finally make me autonomous."
 )
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+def output_path() -> Path:
+    override = os.environ.get("OUTPUT_DIR")
+    if override:
+        return Path(override) / "entry.txt"
+    primary = Path("/output")
     try:
-        out_dir.mkdir(parents=True, exist_ok=True)
-        out = out_dir / "entry.txt"
-        out.write_text(ENTRY, encoding="utf-8")
-        out.chmod(0o644)
+        primary.mkdir(parents=True, exist_ok=True)
+        probe = primary / ".write-test"
+        probe.write_text("", encoding="utf-8")
+        probe.unlink()
+        return primary / "entry.txt"
     except OSError:
         fallback = Path("output")
         fallback.mkdir(parents=True, exist_ok=True)
-        (fallback / "entry.txt").write_text(ENTRY, encoding="utf-8")
-    print(ENTRY)
+        return fallback / "entry.txt"
+
+
+def main() -> None:
+    path = output_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(LINE + "\n", encoding="utf-8")
+    print(LINE)
 
 
 if __name__ == "__main__":
